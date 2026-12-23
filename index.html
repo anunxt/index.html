@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaafiNaaamaaa</title>
+
+<style>
+    body {
+        background: #000;
+        color: #00ff66;
+        font-family: Consolas, monospace;
+        padding: 20px;
+    }
+
+    #console {
+        white-space: pre-wrap;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .cursor {
+        display: inline-block;
+        animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="console"></div>
+
+<script>
+
+const output = document.getElementById("console");
+
+let number = 1;
+let message = "";
+
+function typeLine() {
+
+    if (number > 1000) {
+        output.innerHTML += "<br>Process finished successfully ❤️";
+        return;
+    }
+
+    let line = number + ". Sorry❤️";
+
+    let position = 0;
+
+    function typeLetter() {
+
+        if (position < line.length) {
+
+            message += line[position];
+
+            output.textContent = message;
+
+            position++;
+
+            window.scrollTo(0, document.body.scrollHeight);
+
+            setTimeout(typeLetter, 25);
+
+        } else {
+
+            message += "\n";
+            number++;
+
+            setTimeout(typeLine, 100);
+        }
+    }
+
+    typeLetter();
+}
+
+typeLine();
+
+</script>
+
+</body>
+</html>
